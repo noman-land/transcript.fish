@@ -102,9 +102,9 @@ const Icon = styled.img`
   }
 `;
 
-const PlayIcon = () => <Icon alt="play icon" src={mediaUrl.images('icons/play.svg')} />;
+const PlayIcon = () => <Icon alt="" src={mediaUrl.images('icons/play.svg')} />;
 
-const PauseIcon = () => <Icon alt="pause icon" src={mediaUrl.images('icons/pause.svg')} />;
+const PauseIcon = () => <Icon alt="" src={mediaUrl.images('icons/pause.svg')} />;
 
 interface AudioTimelineProps {
   onSkipBack: MouseEventHandler<HTMLSpanElement>;
@@ -160,7 +160,10 @@ export const AudioControls = ({ episodeNum, duration }: AudioControlsProps) => {
   return (
     <Wrapper>
       <ButtonWrapper>
-        <Button onClick={() => playPause(episodeNum)}>
+        <Button
+          aria-label={`${isPlaying(episodeNum) ? 'Pause' : 'Play'} episode ${episodeNum}`}
+          onClick={() => playPause(episodeNum)}
+        >
           {isPlaying(episodeNum) ? <PauseIcon /> : <PlayIcon />}
         </Button>
       </ButtonWrapper>

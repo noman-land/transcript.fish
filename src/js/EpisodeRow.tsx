@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { EpisodeRowProps } from './types';
 import { EpisodeSummaryCell } from './EpisodeSummaryCell';
 import { EpisodeTranscriptCell } from './EpisodeTranscriptCell';
@@ -44,34 +44,60 @@ const TrWithBackground = styled(StyledTr)<{ $image: string }>`
 `;
 
 export const EpisodeRow = ({ episode, expanded, searchTerm }: EpisodeRowProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const { get: getTranscript, data: transcript } = useTranscript();
+  const [isOpen, setIsOpen] = useState(expanded);
+  const transcriptId = useId();
+  const titleButton = useRef<HTMLButtonElement>(null);
+  const { get: getTranscript, data: transcript, loading, error } = useTranscript();
 
   const handleClick = useCallback(() => {
     setIsOpen(open => !open);
   }, []);
 
-  const opened = isOpen || expanded;
+  const retry = () => {
+    // The retry button disappears while the transcript loads.
+    titleButton.current?.focus();
+    getTranscript(episode.episode);
+  };
+
+  // Apply each bulk action once so individual titles remain operable.
+  useEffect(() => setIsOpen(expanded), [expanded]);
 
   useEffect(() => {
-    if (opened && !transcript) {
+    if (isOpen && !transcript && !loading && !error) {
       getTranscript(episode.episode);
     }
-  }, [transcript, episode.episode, getTranscript, opened]);
+  }, [transcript, episode.episode, getTranscript, isOpen, loading, error]);
 
   return (
     <TrWithBackground
-      $isOpen={opened}
+      $isOpen={isOpen}
       $image={makeEpisodeCoverUrl(episode.episode, episode.image)}
       key={episode.episode}
     >
-      <EpisodeSummaryCell isOpen={opened} onClick={handleClick} episode={episode} />
-      {opened && transcript && (
+      <EpisodeSummaryCell
+        isOpen={isOpen}
+        onClick={handleClick}
+        episode={episode}
+        transcriptId={transcriptId}
+        titleButton={titleButton}
+      />
+      {isOpen && transcript ? (
         <EpisodeTranscriptCell
+          id={transcriptId}
           words={transcript}
           episode={episode.episode}
           searchTerm={searchTerm}
         />
+      ) : (
+        <td id={transcriptId} hidden={!isOpen} aria-busy={loading}>
+          {error ? (
+            <button type="button" onClick={retry}>
+              Retry transcript for episode {episode.episode}
+            </button>
+          ) : (
+            'Loading transcript…'
+          )}
+        </td>
       )}
     </TrWithBackground>
   );
