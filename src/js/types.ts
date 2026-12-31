@@ -1,3 +1,5 @@
+import type { Ref } from 'react';
+
 export interface Presenter {
   id: number;
   firstName: string;
@@ -88,6 +90,8 @@ export interface EpisodeAudioCellProps {
 }
 
 export interface EpisodeSummaryCellProps {
+  titleButton: Ref<HTMLButtonElement>;
+  transcriptId: string;
   isOpen: boolean;
   onClick: () => void;
   episode: Episode;
@@ -106,6 +110,7 @@ export interface PaginatorProps {
 }
 
 export interface EpisodeTranscriptCellProps {
+  id: string;
   words: Word[];
   episode: number;
   searchTerm: string;

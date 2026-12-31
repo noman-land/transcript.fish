@@ -3,14 +3,14 @@ import styled, { css } from 'styled-components';
 import type { PaginatorProps } from './types';
 import { preventDefault } from './utils';
 
-const StyledPaginator = styled.div`
+const StyledPaginator = styled.nav`
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 0.6rem 0;
 `;
 
-const PageNumbers = styled.span`
+const PageNumbers = styled.div`
   padding: 0 0.6rem;
   text-align: center;
   min-width: 150px;
@@ -39,7 +39,6 @@ const PageNumber = styled.form`
     text-align: center;
     background: none;
     border: none;
-    outline: none;
 
     @media (max-width: 300px) {
       padding: 1rem 0 1rem 0.6rem;
@@ -117,7 +116,7 @@ export const Paginator = ({ page, totalPages, onPageChange }: PaginatorProps) =>
 
   const handleKeyDown: KeyboardEventHandler<HTMLInputElement> = e => {
     if (e.key === 'Enter') {
-      (e.target as HTMLInputElement).blur();
+      e.preventDefault();
       handleBlur();
     }
   };
@@ -125,17 +124,28 @@ export const Paginator = ({ page, totalPages, onPageChange }: PaginatorProps) =>
   const value = typeof localValue === 'number' ? localValue + 1 : '';
 
   return (
-    <StyledPaginator>
-      <Button name="first-page" disabled={isFirstPage} onClick={() => onPageChange(0)}>
+    <StyledPaginator aria-label="Episode pages">
+      <Button
+        name="first-page"
+        aria-label="First page"
+        disabled={isFirstPage}
+        onClick={() => onPageChange(0)}
+      >
         {'<<'}
       </Button>
-      <Button name="previous-page" disabled={isFirstPage} onClick={() => onPageChange(page - 1)}>
+      <Button
+        name="previous-page"
+        aria-label="Previous page"
+        disabled={isFirstPage}
+        onClick={() => onPageChange(page - 1)}
+      >
         {'<'}
       </Button>
       <PageNumbers>
         page
         <PageNumber onSubmit={preventDefault}>
           <input
+            aria-label="Page number"
             onFocus={e => e.target.select()}
             onBlur={handleBlur}
             onChange={handleChange}
@@ -145,10 +155,20 @@ export const Paginator = ({ page, totalPages, onPageChange }: PaginatorProps) =>
         </PageNumber>
         <span className="total-pages">of {totalPages}</span>
       </PageNumbers>
-      <Button name="next-page" disabled={isLastPage} onClick={() => onPageChange(page + 1)}>
+      <Button
+        name="next-page"
+        aria-label="Next page"
+        disabled={isLastPage}
+        onClick={() => onPageChange(page + 1)}
+      >
         {'>'}
       </Button>
-      <Button name="last-page" disabled={isLastPage} onClick={() => onPageChange(totalPages - 1)}>
+      <Button
+        name="last-page"
+        aria-label="Last page"
+        disabled={isLastPage}
+        onClick={() => onPageChange(totalPages - 1)}
+      >
         {'>>'}
       </Button>
     </StyledPaginator>

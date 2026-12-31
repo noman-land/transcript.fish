@@ -35,12 +35,24 @@ const Title = styled.h3`
   margin-right: 1em;
   flex-grow: 1;
 
-  a {
+  button {
     display: inline-block;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+    padding: 0;
     cursor: pointer;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
     }
   }
 
@@ -73,6 +85,8 @@ const Description = styled.span`
 export const EpisodeSummaryCell = ({
   isOpen,
   onClick,
+  transcriptId,
+  titleButton,
   episode: {
     episode: episodeNum,
     duration,
@@ -102,9 +116,16 @@ export const EpisodeSummaryCell = ({
     <StyledTd $isOpen={isOpen}>
       <TitleWrapper>
         <Title>
-          <a onClick={onClick}>
+          <button
+            ref={titleButton}
+            type="button"
+            aria-label={`${episodeNum}: ${title} transcript`}
+            aria-expanded={isOpen}
+            aria-controls={transcriptId}
+            onClick={onClick}
+          >
             {episodeNum}: {title}
-          </a>
+          </button>
         </Title>
         <Tags live={live} compilation={compilation} />
       </TitleWrapper>

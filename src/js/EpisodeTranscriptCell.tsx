@@ -22,6 +22,7 @@ const StyledTd = styled.td`
 `;
 
 export const EpisodeTranscriptCell = ({
+  id,
   words,
   episode,
   searchTerm,
@@ -32,7 +33,7 @@ export const EpisodeTranscriptCell = ({
   });
   const { matches, occurrences } = findMatches(words, searchTerm);
   return (
-    <StyledTd>
+    <StyledTd id={id}>
       {searchTerm && <Occurrences searchTerm={searchTerm} occurrences={occurrences} />}
       <div className="episode-words">
         {words.map((word, i) => {

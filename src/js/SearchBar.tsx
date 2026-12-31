@@ -54,8 +54,12 @@ export const SearchBar = ({
   onSubmit: FormEventHandler;
   placeholder: string;
 }) => (
-  <StyledForm id="search" onSubmit={onSubmit}>
-    <input name="searchTerm" placeholder={placeholder} />
+  <StyledForm id="search" role="search" onSubmit={onSubmit}>
+    <input
+      aria-label="Search episodes and transcripts"
+      name="searchTerm"
+      placeholder={placeholder}
+    />
     <button className="bold" type="submit">
       Search
     </button>
